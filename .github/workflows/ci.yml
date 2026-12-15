@@ -1,0 +1,94 @@
+name: CI and Release
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '11.0.x'
+      - run: dotnet test CoffeeKiosk.Test -c Release
+
+      # On pushes, the server's PublishClient target runs these checks during packaging.
+      - uses: actions/setup-node@v7
+        if: github.event_name == 'pull_request'
+        with:
+          node-version: '22.x'
+      - name: Check types and build Vue
+        if: github.event_name == 'pull_request'
+        working-directory: CoffeeKiosk.Client
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+
+  package:
+    needs: test
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        rid: [win-x64, linux-x64, linux-arm64]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '11.0.x'
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22.x'
+      - name: Publish and archive
+        env:
+          RID: ${{ matrix.rid }}
+        run: |
+          dotnet publish CoffeeKiosk.Server -c Release -r "$RID" --self-contained true -o artifacts/publish
+          cp LICENSE artifacts/publish/
+          cd artifacts/publish
+          test -s wwwroot/index.html
+          if [[ "$RID" == win-* ]]; then
+            test -s CoffeeKiosk.Server.exe
+            zip -qr "$GITHUB_WORKSPACE/CoffeeKiosk-$RID.zip" .
+          else
+            chmod +x CoffeeKiosk.Server
+            tar -czf "$GITHUB_WORKSPACE/CoffeeKiosk-$RID.tar.gz" .
+          fi
+      - uses: actions/upload-artifact@v7
+        with:
+          path: CoffeeKiosk-${{ matrix.rid }}.*
+          archive: false
+          if-no-files-found: error
+
+  release:
+    needs: package
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: CoffeeKiosk-*
+          path: packages
+          merge-multiple: true
+          skip-decompress: true
+      - name: Publish GitHub Release
+        working-directory: packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha256sum CoffeeKiosk-win-x64.zip CoffeeKiosk-linux-{x64,arm64}.tar.gz > SHA256SUMS
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" \
+            --verify-tag --generate-notes CoffeeKiosk-* SHA256SUMS
