@@ -87,6 +87,10 @@ public class OrderService(KioskDb db)
         return order;
     }
 
+    public Task<int> ClosePaymentAsync(Guid id) =>
+        db.Orders.Where(o => o.OrderId == id && o.Status == PendingPayment)
+            .ExecuteUpdateAsync(s => s.SetProperty(o => o.Status, PaymentClosed));
+
     public Task<int> FinishAsync(Guid id, bool success) =>
         db.Orders.Where(o => o.OrderId == id && o.Status == Brewing)
             .ExecuteUpdateAsync(s => s.SetProperty(o => o.Status, success ? Completed : BrewFailed));

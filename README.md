@@ -1,6 +1,6 @@
 # CoffeeKiosk
 
-自助咖啡机系统，实现选择饮品、定制报价、下单、模拟支付、制作与取杯。支付宝沙箱留作后续接入，当前无需商户账号。
+自助咖啡机系统，实现选择饮品、定制报价、下单、支付宝当面付沙箱、制作与取杯。
 
 ## 项目结构
 
@@ -8,7 +8,7 @@
 flowchart LR
     C[CoffeeKiosk.Client · Vue 3] -->|HTTP API| S[CoffeeKiosk.Server · ASP.NET Core]
     S --> DB[(SQLite)]
-    S --> Pay[模拟收银台]
+    S --> Pay[支付宝沙箱或模拟收银台]
     S --> Brew[咖啡机桩]
     T[CoffeeKiosk.Test · xUnit] --> S
 ~~~
@@ -24,7 +24,7 @@ Set-Location artifacts/release
 .\CoffeeKiosk.Server.exe
 ~~~
 
-打开 [咖啡机](http://localhost/)，选择饮品后点击“打开模拟收银台”完成演示。HTTP 80 和 HTTPS 443 监听所有 IPv4 网卡，模拟付款仅限可信网络。SQLite 首次运行时自动初始化。
+打开 [咖啡机](http://localhost/)，选择饮品后使用支付宝沙箱客户端扫码。服务启动时读取当前用户文档目录下的 `CoffeeKiosk/config.json`，文件不存在时使用本地模拟收银台。详见[沙箱配置与验收](docs/08-支付宝沙箱.md)。HTTP 和 HTTPS 分别监听 `[::]:80` 和 `[::]:443`，支持 IPv6 和 IPv4。模拟付款仅限可信网络。SQLite 首次运行时自动初始化。
 
 ## 软件工程实践
 

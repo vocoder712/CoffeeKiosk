@@ -1,4 +1,6 @@
 import { createApp } from 'vue'
+import 'material-symbols/rounded.css'
+import '@material/web/icon/icon.js'
 import '@material/web/button/filled-button.js'
 import '@material/web/button/text-button.js'
 import '@material/web/labs/segmentedbutton/outlined-segmented-button.js'

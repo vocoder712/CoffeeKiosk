@@ -24,8 +24,9 @@ export type Order = {
   options: Options
   amountFen: number
   payUrl: string | null
+  paymentWarning: string | null
   pickupNumber: string
-  status: 'PENDING_PAYMENT' | 'PAID' | 'BREWING' | 'COMPLETED' | 'BREW_FAILED'
+  status: 'PENDING_PAYMENT' | 'PAYMENT_CLOSED' | 'PAID' | 'BREWING' | 'COMPLETED' | 'BREW_FAILED'
 }
 
 export function describe(o: Options) {

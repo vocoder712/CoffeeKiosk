@@ -1,6 +1,6 @@
 namespace CoffeeKiosk.Server.Domain;
 
-public enum OrderStatus { PendingPayment, Paid, Brewing, Completed, BrewFailed }
+public enum OrderStatus { PendingPayment, Paid, Brewing, Completed, BrewFailed, PaymentClosed }
 
 public class Order
 {

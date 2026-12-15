@@ -1,4 +1,5 @@
 :root {
+  --md-icon-font: "Material Symbols Rounded";
   --md-sys-color-primary: #80452b;
   --md-sys-color-on-primary: #fff;
   --md-sys-color-primary-container: #ffdbca;
@@ -41,19 +42,20 @@ body, h1, h2, p, ol { margin: 0 }
 p, small { color: var(--muted) }
 [role=alert] { color: var(--md-sys-color-error); margin-block: 12px }
 .shell { width: min(100% - 88px, 1060px); margin: auto; padding-bottom: 40px }
-header, .brand, .line, .steps, .steps li, .mark, .steps span, .product, .payment p, .result-icon {
+header, .brand, .line, .steps, .steps li, .steps span, .product, .payment p {
   display: flex;
   align-items: center;
 }
 header, .line { justify-content: space-between }
 header { min-height: 106px; border-bottom: 1px solid var(--outline); margin-bottom: clamp(28px, 5vh, 64px) }
 .brand { gap: 12px; color: var(--primary); font-size: 23px; font-weight: 700; letter-spacing: -.7px }
+.brand md-icon { --md-icon-size: 28px; box-sizing: content-box; padding: 6px; border-radius: var(--medium); color: var(--card); background: var(--primary) }
 .steps { padding: 0; list-style: none; font-size: 14px; color: var(--muted) }
 .steps li { gap: 9px }
 .steps li + li::before { content:""; width: clamp(20px, 4vw, 64px); height: 1px; background: var(--outline); margin-left: 9px }
-.steps span, .mark { justify-content: center; border: 1px solid var(--md-sys-color-outline); width: 28px; height: 28px; border-radius: 50%; font-weight: 600 }
+.steps span { --md-icon-size: 18px; justify-content: center; border: 1px solid var(--md-sys-color-outline); width: 28px; height: 28px; border-radius: 50%; font-weight: 600 }
 .steps [aria-current] { color: var(--primary); font-weight: 700 }
-[aria-current] span, .selected .mark { background: var(--primary); color: var(--card); border-color: var(--primary) }
+[aria-current] span { background: var(--primary); color: var(--card); border-color: var(--primary) }
 .past span { color: var(--primary); background: var(--tint); border-color: transparent }
 h1:focus { outline: none }
 .intro { margin: 10px 0 30px }
@@ -69,16 +71,23 @@ h2 { margin-bottom: 12px }
 .product input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: pointer }
 .product:focus-within:has(:focus-visible) { outline: 3px solid var(--primary); outline-offset: 3px }
 .product.selected { box-shadow: inset 0 0 0 2px var(--primary); background: var(--md-sys-color-surface-container) }
-.product svg { width: 108px }
+.drink-icon { --md-icon-size: 48px; display: grid; place-items: center; width: 88px; aspect-ratio: 1; border-radius: var(--medium); background: var(--tint); color: var(--primary) }
+.drink-icon.americano { background: #ead9d0; color: #563425 }
+.drink-icon.cappuccino { background: #fce8c9; color: #864f1d }
+.cappuccino md-icon, .selected .mark, .result-icon { font-variation-settings: 'FILL' 1 }
 .description { display: grid; gap: 3px }
 .description span { font-size: 14px; color: var(--muted) }
 .description b, .line strong:last-child, .eyebrow { color: var(--primary) }
-.mark { width: 24px; height: 24px; margin-left: auto; flex-shrink: 0 }
+.mark { color: var(--md-sys-color-outline); margin-left: auto; flex-shrink: 0 }
+.selected .mark { color: var(--primary) }
 .summary, .receipt, .cashier, .payment, .progress { background: var(--card); border-radius: var(--xl); overflow: hidden }
 .summary, .receipt, .cashier { background: var(--md-sys-color-surface-container) }
-.art { position: relative; background: #9a4e32; aspect-ratio: 400 / 228; overflow: hidden }
-.art svg { position: absolute; width: 100% }
-.art svg + svg { width: 54%; left: 23%; top: 16% }
+.art {
+  display: grid; place-items: center; aspect-ratio: 400 / 228;
+  --md-icon-size: clamp(112px, 13vw, 156px); color: var(--md-sys-color-on-primary-container);
+  background: radial-gradient(circle at 50% 90%, #f4c394 47%, #e7a674 47.3% 60%, #a45432 60.3%);
+}
+.art.americano { color: #48271a; background: radial-gradient(circle at 50% 90%, #e4b29a 47%, #ba7855 47.3% 60%, #75442e 60.3%) }
 .summary-content, .receipt, .cashier, .payment, .progress { padding: 28px }
 .line { gap: 12px; flex-wrap: wrap; font-size: 22px }
 .summary-content p, .receipt p { margin: 10px 0 24px; font-size: 15px }
@@ -96,8 +105,8 @@ md-outlined-segmented-button { flex: 1; min-width: 0 }
 .payment md-text-button, .cashier md-text-button { margin-top: 8px }
 .progress { padding: 40px 28px }
 .progress p { margin: 20px 0 }
-.result-icon { margin: auto; background: #48644c; color: white; width: 64px; height: 64px; border-radius: 50%; font-size: 34px; justify-content: center }
-.failed { background: var(--md-sys-color-error) }
+.result-icon { --md-icon-size: 72px; color: #48644c }
+.failed { color: var(--md-sys-color-error) }
 .cashier { max-width: 480px; margin: 10vh auto; background: var(--card) }
 .cashier h1 { margin: 16px 0 }
 .cashier .receipt { margin: 20px 0 }
@@ -110,7 +119,7 @@ md-outlined-segmented-button { flex: 1; min-width: 0 }
   .layout { grid-template-columns: minmax(0, 1fr); gap: 20px }
   .intro { margin-bottom: 22px }
   .product { gap: 8px; padding: 10px 16px 10px 4px; min-height: 100px }
-  .product svg { width: 26% }
+  .drink-icon { --md-icon-size: 36px; width: 22%; margin-left: 6px }
   .description span { font-size: 13px }
   .art { display: none }
   .summary-content, .receipt, .payment, .progress, .cashier { padding: 20px }
