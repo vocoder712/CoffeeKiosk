@@ -1,0 +1,48 @@
+# .NET
+[Bb]in/
+[Oo]bj/
+artifacts/
+TestResults/
+*.user
+*.suo
+*.rsuser
+*.DotSettings.user
+*.pubxml
+*.nupkg
+*.snupkg
+
+# Vue / Vite
+node_modules/
+dist/
+dist-ssr/
+.vite/
+.cache/
+*.tsbuildinfo
+.eslintcache
+
+# Local configuration
+.env
+.env.*
+!.env.example
+!.env.*.example
+appsettings.Local.json
+*.pfx
+*.p12
+
+# Logs and coverage
+*.log
+coverage/
+*.coverage
+*.coveragexml
+
+# IDEs and OS
+.idea/
+.vs/
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
+
+/plans
+/tmp
+/CoffeeKiosk.Server/*.db*

@@ -1,0 +1,24 @@
+@url = http://localhost
+@id = {{$uuid}}
+
+GET {{url}}/api/menu
+
+###
+POST {{url}}/api/quotes
+Content-Type: application/json
+
+{"productId":"latte","options":{"size":"large","temperature":"hot","sugar":"half","milk":"standard"}}
+
+###
+POST {{url}}/api/orders
+Content-Type: application/json
+
+{"requestId":"{{id}}","productId":"latte","options":{"size":"large","temperature":"hot","sugar":"half","milk":"standard"},"quotedAmountFen":2500}
+
+> {% client.global.set("orderId", response.body.orderId); %}
+
+###
+POST {{url}}/api/mock-payments/{{orderId}}/pay
+
+###
+GET {{url}}/api/orders/{{orderId}}

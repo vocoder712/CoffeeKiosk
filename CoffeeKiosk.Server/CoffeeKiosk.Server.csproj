@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+    <PropertyGroup>
+        <TargetFramework>net11.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="11.0.1"/>
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="11.0.1"/>
+    </ItemGroup>
+
+    <Target Name="PublishClient" BeforeTargets="ComputeFilesToPublish">
+        <Exec WorkingDirectory="../CoffeeKiosk.Client" Command="npm ci --no-audit --no-fund" />
+        <Exec WorkingDirectory="../CoffeeKiosk.Client" Command="npm run build" />
+        <ItemGroup>
+            <ClientDist Include="../CoffeeKiosk.Client/dist/**/*" />
+            <ResolvedFileToPublish Include="@(ClientDist)">
+                <RelativePath>wwwroot/%(ClientDist.RecursiveDir)%(ClientDist.Filename)%(ClientDist.Extension)</RelativePath>
+                <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+            </ResolvedFileToPublish>
+        </ItemGroup>
+    </Target>
+</Project>

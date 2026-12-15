@@ -1,0 +1,131 @@
+:root {
+  --md-sys-color-primary: #80452b;
+  --md-sys-color-on-primary: #fff;
+  --md-sys-color-primary-container: #ffdbca;
+  --md-sys-color-on-primary-container: #64351f;
+  --md-sys-color-secondary-container: #f6dfce;
+  --md-sys-color-on-secondary-container: #502e1b;
+  --md-sys-color-surface: #fff8f4;
+  --md-sys-color-surface-container: #f7ebe4;
+  --md-sys-color-surface-container-lowest: #fff;
+  --md-sys-color-on-surface: #281a14;
+  --md-sys-color-on-surface-variant: #605048;
+  --md-sys-color-outline: #85736a;
+  --md-sys-color-outline-variant: #dac3b7;
+  --md-sys-color-error: #ba1a1a;
+  --md-ref-typeface-brand: "Segoe UI", "Microsoft YaHei", sans-serif;
+  --md-ref-typeface-plain: var(--md-ref-typeface-brand);
+  --md-sys-typescale-headline-large-weight: 700;
+  --md-sys-typescale-title-large-weight: 650;
+  --md-sys-typescale-title-medium-weight: 600;
+  --md-sys-typescale-display-large-weight: 600;
+  --md-sys-typescale-label-large-weight: 600;
+  --md-filled-button-container-height: 56px;
+  --md-text-button-container-height: 48px;
+  --md-outlined-segmented-button-container-height: 48px;
+  --primary: var(--md-sys-color-primary);
+  --text: var(--md-sys-color-on-surface);
+  --muted: var(--md-sys-color-on-surface-variant);
+  --card: var(--md-sys-color-surface-container-lowest);
+  --tint: var(--md-sys-color-secondary-container);
+  --outline: var(--md-sys-color-outline-variant);
+  --medium: 12px;
+  --large: 16px;
+  --xl: 28px;
+  font: 400 16px/1.5 var(--md-ref-typeface-plain);
+  color: var(--text);
+  background: var(--md-sys-color-surface);
+}
+* { box-sizing: border-box }
+body, h1, h2, p, ol { margin: 0 }
+p, small { color: var(--muted) }
+[role=alert] { color: var(--md-sys-color-error); margin-block: 12px }
+.shell { width: min(100% - 88px, 1060px); margin: auto; padding-bottom: 40px }
+header, .brand, .line, .steps, .steps li, .mark, .steps span, .product, .payment p, .result-icon {
+  display: flex;
+  align-items: center;
+}
+header, .line { justify-content: space-between }
+header { min-height: 106px; border-bottom: 1px solid var(--outline); margin-bottom: clamp(28px, 5vh, 64px) }
+.brand { gap: 12px; color: var(--primary); font-size: 23px; font-weight: 700; letter-spacing: -.7px }
+.steps { padding: 0; list-style: none; font-size: 14px; color: var(--muted) }
+.steps li { gap: 9px }
+.steps li + li::before { content:""; width: clamp(20px, 4vw, 64px); height: 1px; background: var(--outline); margin-left: 9px }
+.steps span, .mark { justify-content: center; border: 1px solid var(--md-sys-color-outline); width: 28px; height: 28px; border-radius: 50%; font-weight: 600 }
+.steps [aria-current] { color: var(--primary); font-weight: 700 }
+[aria-current] span, .selected .mark { background: var(--primary); color: var(--card); border-color: var(--primary) }
+.past span { color: var(--primary); background: var(--tint); border-color: transparent }
+h1:focus { outline: none }
+.intro { margin: 10px 0 30px }
+.layout { display: grid; grid-template-columns: 1.23fr 1fr; gap: clamp(28px, 5vw, 76px); align-items: start }
+h2 { margin-bottom: 12px }
+.product {
+  position: relative; padding: 12px 22px 12px 10px; min-height: 116px; gap: 18px;
+  background: var(--card); border-radius: var(--large); cursor: pointer;
+  box-shadow: inset 0 0 0 1px var(--outline); overflow: hidden; margin-bottom: 14px;
+  transition: background .2s, box-shadow .2s;
+}
+.product:last-child { margin-bottom: 0 }
+.product input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: pointer }
+.product:focus-within:has(:focus-visible) { outline: 3px solid var(--primary); outline-offset: 3px }
+.product.selected { box-shadow: inset 0 0 0 2px var(--primary); background: var(--md-sys-color-surface-container) }
+.product svg { width: 108px }
+.description { display: grid; gap: 3px }
+.description span { font-size: 14px; color: var(--muted) }
+.description b, .line strong:last-child, .eyebrow { color: var(--primary) }
+.mark { width: 24px; height: 24px; margin-left: auto; flex-shrink: 0 }
+.summary, .receipt, .cashier, .payment, .progress { background: var(--card); border-radius: var(--xl); overflow: hidden }
+.summary, .receipt, .cashier { background: var(--md-sys-color-surface-container) }
+.art { position: relative; background: #9a4e32; aspect-ratio: 400 / 228; overflow: hidden }
+.art svg { position: absolute; width: 100% }
+.art svg + svg { width: 54%; left: 23%; top: 16% }
+.summary-content, .receipt, .cashier, .payment, .progress { padding: 28px }
+.line { gap: 12px; flex-wrap: wrap; font-size: 22px }
+.summary-content p, .receipt p { margin: 10px 0 24px; font-size: 15px }
+md-filled-button { display: flex; width: 100%; font-size: 16px }
+.field { margin-bottom: 20px }
+.field h2 { margin-bottom: 8px }
+md-outlined-segmented-button-set { display: flex; width: 100% }
+md-outlined-segmented-button { flex: 1; min-width: 0 }
+.receipt small { display: block; overflow-wrap: anywhere; border-top: 1px solid var(--outline); padding: 20px 0 10px }
+.eyebrow { font-size: 14px; font-weight: 600 }
+.payment, .progress, .cashier { text-align: center }
+.payment img { display: block; margin: auto; max-width: 100%; height: auto }
+.payment p { justify-content: center; gap: 10px; margin: 10px 0 22px }
+.payment md-circular-progress { --md-circular-progress-size: 20px }
+.payment md-text-button, .cashier md-text-button { margin-top: 8px }
+.progress { padding: 40px 28px }
+.progress p { margin: 20px 0 }
+.result-icon { margin: auto; background: #48644c; color: white; width: 64px; height: 64px; border-radius: 50%; font-size: 34px; justify-content: center }
+.failed { background: var(--md-sys-color-error) }
+.cashier { max-width: 480px; margin: 10vh auto; background: var(--card) }
+.cashier h1 { margin: 16px 0 }
+.cashier .receipt { margin: 20px 0 }
+@media (max-width: 800px) {
+  .shell { width: min(100% - 40px, 540px) }
+  header { flex-direction: column; align-items: flex-start; gap: 24px; padding: 22px 0; margin-bottom: 24px }
+  .steps { width: 100%; justify-content: space-between }
+  .steps li { flex-direction: column; gap: 6px; position: relative }
+  .steps li + li::before { position: absolute; width: calc((min(100vw - 40px, 540px) - 28px) / 3 - 38px); right: 33px; top: 14px }
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 20px }
+  .intro { margin-bottom: 22px }
+  .product { gap: 8px; padding: 10px 16px 10px 4px; min-height: 100px }
+  .product svg { width: 26% }
+  .description span { font-size: 13px }
+  .art { display: none }
+  .summary-content, .receipt, .payment, .progress, .cashier { padding: 20px }
+  .summary-content p { margin-bottom: 14px }
+  .order .receipt { padding: 16px 20px }
+  .receipt small { font-size: 12px; padding: 12px 0 0 }
+  .receipt p { margin: 4px 0 10px }
+  .payment img { width: 184px }
+  .cashier { margin: 10vh 16px }
+}
+@media (max-width: 380px) {
+  :root { --md-sys-typescale-title-large-size: 1.125rem; --md-sys-typescale-headline-large-size: 1.625rem }
+  .description span { font-size: 12px }
+  .product { padding-right: 10px }
+}
+@media (prefers-reduced-motion: reduce) {
+  .product { transition: none }
+}
